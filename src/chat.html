@@ -18,7 +18,13 @@
   box-sizing: border-box;
 }
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #0f0f0f;
+  font-family: 'VT323', monospace;
+  color: #eee;
+  height: 100vh;
+  overflow: hidden;
 }
 
 #chatlog {
@@ -32,23 +38,11 @@ body {
   overflow-wrap: break-word;
 }
 #chatlog span.username {
+  color: #b388ff;
   font-weight: bold;
 }
 #spacer {
   height: calc(100vh - 32px - 5em);
-}
-
-#roster {
-  font-weight: bold;
-  padding: 8px;
-}
-
-p {
-  margin-top: 0;
-  margin-bottom: 8px;
-}
-p:last-of-type {
-  margin: 0;
 }
 
 #roster {
@@ -57,7 +51,19 @@ p:last-of-type {
   top: 0;
   bottom: 32px;
   width: 200px;
-  border-left: none;
+  border-left: 2px solid #7e57c2;
+  background-color: #181818;
+  padding: 8px;
+  font-weight: bold;
+  color: #b388ff;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+p:last-of-type {
+  margin: 0;
 }
 
 ::-webkit-scrollbar {
@@ -76,9 +82,15 @@ p:last-of-type {
   bottom: 0;
   left: 0;
   border: none;
-  border-top: none;
   padding-left: 32px;
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+  background-color: #222;
+  color: #eee;
+}
+#chat-input:focus {
   outline: none;
+  background-color: #333;
 }
 #chatroom::before {
   z-index: 1;
@@ -92,8 +104,7 @@ p:last-of-type {
   line-height: 32px;
   text-align: center;
   font-weight: bold;
-  color: #888;
-  -webkit-text-stroke-width: 2px;
+  color: #7e57c2;
 }
 
 #name-form {
@@ -103,7 +114,8 @@ p:last-of-type {
   bottom: 0;
   left: 0;
   right: 0;
-  background-color: white;
+  background-color: #0f0f0f;
+  color: #eee;
 }
 
 #name-input {
@@ -115,7 +127,9 @@ p:last-of-type {
   height: 2em;
   margin: 0;
   text-align: center;
-  border: 1px solid #bbb;
+  border: 2px solid #7e57c2;
+  background-color: #181818;
+  color: #eee;
 }
 
 #name-form p {
@@ -123,6 +137,7 @@ p:last-of-type {
   top: calc(50% + 3em);
   width: 100%;
   text-align: center;
+  color: #888;
 }
 
 #room-form {
@@ -132,25 +147,34 @@ p:last-of-type {
   bottom: 0;
   left: 0;
   right: 0;
-  background-color: white;
+  background-color: #0f0f0f;
   font-size: 200%;
   margin-top: calc(50vh - 3em);
   text-align: center;
+  color: #eee;
 }
 
 #room-name {
   font-size: inherit;
-  border: 1px solid #bbb;
+  border: 2px solid #7e57c2;
   height: 2em;
   width: 16em;
   padding-left: 1em;
+  background-color: #181818;
+  color: #eee;
 }
 
 #room-form button {
   font-size: inherit;
-  border: 1px solid #bbb;
-  background-color: #eee;
+  border: 2px solid #7e57c2;
+  background-color: #222;
+  color: #eee;
   height: 2em;
+  border-radius: 4px;
+  padding: 0 12px;
+}
+#room-form button:hover {
+  background-color: #333;
 }
 
 @media(max-width:660px) {
@@ -424,7 +448,7 @@ function join() {
       if (!wroteWelcomeMessages) {
         wroteWelcomeMessages = true;
         addChatMessage(null,
-            "* This is a demo app built with Cloudflare Workers Durable Objects. The source code " +
+            "* This is a modified app built with Cloudflare Workers Durable Objects. The source code " +
             "can be found at: https://github.com/cloudflare/workers-chat-demo");
         addChatMessage(null,
             "* WARNING: Participants in this chat are random people on the internet. " +
